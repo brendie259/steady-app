@@ -1,4 +1,6 @@
-const CACHE_NAME = 'steady-alpha-0-3';
+const CACHE_NAME = 'steady-app-cache-v0.4.1';
+const APP_CACHE_PREFIX = 'steady-app-cache-v';
+const LEGACY_CACHE_NAMES = new Set(['steady-alpha-0-3']);
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
@@ -7,8 +9,11 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))));
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== CACHE_NAME && (key.startsWith(APP_CACHE_PREFIX) || LEGACY_CACHE_NAMES.has(key))).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
