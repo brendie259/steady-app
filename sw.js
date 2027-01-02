@@ -1,4 +1,4 @@
-const CACHE_NAME = 'steady-app-cache-v0.4.1';
+const CACHE_NAME = 'steady-app-cache-v0.4.2';
 const APP_CACHE_PREFIX = 'steady-app-cache-v';
 const LEGACY_CACHE_NAMES = new Set(['steady-alpha-0-3']);
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
