@@ -1,6 +1,6 @@
-# Steady Alpha 0.4.1
+# Steady Alpha 0.4.2
 
-Steady is a local-first personal habit, fitness, strength, goals, reflection, and focus tracker. This Alpha 0.4.1 release continues the existing feature set and data model, updating the version labels and PWA cache identity.
+Steady is a local-first personal habit, fitness, strength, goals, reflection, and focus tracker. This Alpha 0.4.2 release continues the existing feature set and data model, updating the version labels and PWA cache identity.
 
 Open `index.html` in a modern browser for local use. The hosted app is served over HTTPS at [brendie259.github.io/steady-app](https://brendie259.github.io/steady-app/). The existing local-storage key remains `steady_app_v1`; data stays in that browser and does not sync to other devices.
 
